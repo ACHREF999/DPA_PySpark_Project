@@ -19,7 +19,7 @@ del data\citibike.zip
 echo Extracting monthly sub-archives...
 for %%f in (data\2023-citibike-tripdata\*.zip) do (
     echo Unpacking %%f...
-    tar -xf "%%f" -C data\2023-citibike-tripdata_\
+    tar -xf "%%f" -C data\2023-citibike-tripdata\
     del "%%f"
 )
 

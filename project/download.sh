@@ -16,7 +16,7 @@ echo "Extracting monthly sub-archives..."
 for f in data/2023-citibike-tripdata/*.zip; do
     [ -e "$f" ] || continue
     echo "Unpacking $f..."
-    unzip "$f" -d data/2023-citibike-tripdata_/
+    unzip "$f" -d data/2023-citibike-tripdata/
     rm "$f"
 done
 
