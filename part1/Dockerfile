@@ -2,12 +2,8 @@
 # see https://quay.io/repository/jupyter/pyspark-notebook?tab=tags
 FROM quay.io/jupyter/pyspark-notebook:spark-4.2.1
 
-# tools needed by download.sh
+# curl and unzip (needed by download.sh) are already part of the base image
 USER root
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl unzip \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY start-with-data.sh /usr/local/bin/start-with-data.sh
 RUN sed -i 's/\r$//' /usr/local/bin/start-with-data.sh \
     && chmod 755 /usr/local/bin/start-with-data.sh

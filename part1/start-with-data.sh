@@ -14,8 +14,9 @@ if [ ! -f "$MARKER" ]; then
     cd /home/jovyan
     bash download.sh
 
-    n_csv=$(find "$DATA_DIR/2023-citibike-tripdata" -name '2023??-citibike-tripdata_?.csv' | wc -l)
-    n_weather=$(wc -l < "$DATA_DIR/nyc_weather_2023.csv" || echo 0)
+    # "|| true": a missing folder/file must reach the error message below, not abort via set -e/pipefail
+    n_csv=$( (find "$DATA_DIR/2023-citibike-tripdata" -name '2023??-citibike-tripdata_?.csv' 2>/dev/null || true) | wc -l)
+    n_weather=$( (wc -l < "$DATA_DIR/nyc_weather_2023.csv") 2>/dev/null || echo 0)
     if [ "$n_csv" -ne "$EXPECTED_CSVS" ] || [ "$n_weather" -lt 8763 ]; then
         echo "[setup] ERROR: download incomplete ($n_csv/$EXPECTED_CSVS trip CSVs, $n_weather weather lines)." >&2
         echo "[setup] Restart the container to retry." >&2
@@ -28,4 +29,4 @@ else
 fi
 
 echo "[setup] Starting Jupyter at http://localhost:8889"
-exec start-notebook.py --IdentityProvider.token='' --ServerApp.password='' "$@"
+exec start-notebook.py --IdentityProvider.token='' "$@"

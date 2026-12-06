@@ -12,7 +12,15 @@ That single command:
 
 The webinterface is then available at [http://localhost:8889](http://localhost:8889)
 (no token or password). Wait for the `[setup] Starting Jupyter` line in the logs.
-Open `workspace/dpa-1 final.ipynb` and run it.
+Run the notebooks in `workspace/` in order; each phase hands over to the next through a parquet checkpoint in `data/`:
+
+| Notebook | Phase | Reads | Writes |
+|---|---|---|---|
+| `1_ingestion.ipynb` | load CSVs, missing values, duplicates, coordinate fallback, drop nulls | `data/2023-citibike-tripdata/*.csv` | `data/citi-bike-non-na.parquet` |
+| `2_cleaning.ipynb` | date range, ride duration/distance, outliers, station id fixes | `data/citi-bike-non-na.parquet` | `data/citi-bike-clean_consistent_df.parquet` |
+| `3_analysis.ipynb` | demand over time, per station, weather impact | `data/citi-bike-clean_consistent_df.parquet` | – |
+
+`dpa-1 final.ipynb` is the original single notebook the three phases were split from.
 
 While a Spark session is running, the Spark UI is available at [http://localhost:4040](http://localhost:4040).
 
