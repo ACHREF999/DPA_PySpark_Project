@@ -4,16 +4,21 @@ services:
         build:
             context: .
 
-        # don't require any access token or password for accessing the notebook's webinterface
-        command: start-notebook.py --NotebookApp.token='' --NotebookApp.password='' --no-browser
+        # the image's start command downloads the data on first start and then
+        # launches Jupyter without token or password (see start-with-data.sh)
 
-        # persist changes done in the workspace directory
         volumes:
+            # persist changes done in the workspace directory
             - diss-master-spark-rdd-tp:/home/jovyan/workspace
+            # downloaded dataset + parquet checkpoints, kept across restarts
+            - citibike-data:/home/jovyan/data
 
-        # avoid a port clash with a native installation
         ports:
+            # notebook web interface (avoids a port clash with a native installation)
             - 8889:8888
+            # Spark UI, available while a Spark session is running
+            - 4040:4040
 
 volumes:
     diss-master-spark-rdd-tp:
+    citibike-data:

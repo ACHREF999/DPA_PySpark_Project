@@ -1,8 +1,34 @@
 ## Usage
-Checkout this repository and run
+Checkout this repository and run, in this directory (`part1/`):
 ```
-docker-compose up
+docker compose up --build
 ```
-in the root directory.
 
-The webinterface is then available at [http://localhost:8889](http://localhost:8889).
+That single command:
+1. builds the image (pinned to `quay.io/jupyter/pyspark-notebook:spark-4.2.1`),
+2. downloads the Citi Bike 2023 trip data and the NYC weather data **inside the container**
+   into the `citibike-data` volume (~1.6 GB download, ~6.4 GB extracted; first start only),
+3. starts Jupyter.
+
+The webinterface is then available at [http://localhost:8889](http://localhost:8889)
+(no token or password). Wait for the `[setup] Starting Jupyter` line in the logs.
+Open `workspace/dpa-1 final.ipynb` and run it.
+
+While a Spark session is running, the Spark UI is available at [http://localhost:4040](http://localhost:4040).
+
+No local download is needed; `project/download.sh` / `project/download.bat` are only for running the notebook outside Docker.
+
+### Volumes
+- `citibike-data` → `/home/jovyan/data`: the dataset and the parquet checkpoints. Later starts skip the download.
+- `diss-master-spark-rdd-tp` → `/home/jovyan/workspace`: the notebook. Edits made in the browser are saved here, **not** in the repository's copy of the notebook.
+
+### Resetting
+```
+docker compose down -v      # removes both volumes: next start re-downloads the data and re-copies the notebook from the image
+```
+To pick up a changed notebook from the repository without re-downloading the data, remove only the workspace volume:
+```
+docker compose down
+docker volume rm part1_diss-master-spark-rdd-tp
+docker compose up --build
+```
