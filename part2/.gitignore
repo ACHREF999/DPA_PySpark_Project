@@ -1,0 +1,9 @@
+# streaming results
+data/output/
+# downloaded on first  by start.sh (large, not committed)
+data/part1/citi-bike-clean_consistent_df.parquet/
+data/part1/.download-complete
+data/part1/clean.zip
+.ipynb_checkpoints/
+__pycache__/
+*.crc
